@@ -17,71 +17,92 @@
 <meta property="og:image" content="https://lets-try.it/vorschau/assets/img/og-standard.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 
 </head>
 <body>
-<div class="preview-bar">Vorschau – noch nicht veröffentlicht</div>
-<header class="site-head wrap">
+<div class="preview">Vorschau – noch nicht veröffentlicht</div>
+<header class="bar frame">
   <a class="logo" href="../" aria-label="Lets-Try Startseite"><img src="../assets/logo.png" alt="Lets-Try" width="971" height="149"></a>
-  <div class="head-search"><span class="ad-label">Anzeige</span><form class="search-form small" action="https://www.amazon.de/s" method="get" target="_blank" rel="sponsored noopener" role="search">
+  <div class="bar-search"><form class="search" action="https://www.amazon.de/s" method="get" target="_blank" role="search">
   <input type="hidden" name="tag" value="letstryit00a-21">
   <label for="kopf-suche" class="visually-hidden">Suchbegriff für die Amazon-Suche</label>
-  <input type="search" id="kopf-suche" name="k" placeholder="Amazon-Suche" required>
-  <button class="btn btn-primary" type="submit">Suchen</button>
-</form></div>
+  <input type="search" id="kopf-suche" name="k" placeholder="Bei Amazon suchen …" required>
+  <button class="btn" type="submit">Suchen</button>
+</form><p class="disclose"><strong>Anzeige:</strong> öffnet Amazon mit Partnerlink</p></div>
   <nav aria-label="Hauptmenü">
     <a href="../strom/" aria-current="page">Strom sparen</a>
-    <a href="../#themen">Alle Themen</a>
+    <a href="../#kassenzettel">Alle Werkzeuge</a>
+    <a href="../#zookie">Über Zookie</a>
   </nav>
 </header>
 <main>
 
-<section class="page-head wrap">
-  <div class="crumbs"><a href="../">Start</a> › Strom sparen</div>
-  <h1>Strom sparen im Haushalt</h1>
-  <p>Welches Gerät frisst wie viel, was kostet das im Jahr, und wo lohnt sich Sparen wirklich? Hier rechnest du es aus, statt zu raten.</p>
-</section>
-
-<section class="section wrap">
-  <h2>Rechner</h2>
-  <p class="sub">Kostenlos und ohne Anmeldung. Alles rechnet direkt in deinem Browser.</p>
-  <div class="tools"><a class="tool" href="../strom/stromkosten-rechner/"><span class="badge new">Neu</span><span class="icon" aria-hidden="true">⚡</span><h3>Stromkosten-Rechner</h3><p>Was kostet dein Fernseher, Kühlschrank oder Heizlüfter pro Jahr?</p><span class="go">Jetzt rechnen →</span></a>
-<div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🍟</span><h3>Heißluftfritteuse oder Backofen?</h3><p>Was ist für dein Essen wirklich günstiger?</p></div>
-<div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🔌</span><h3>Standby-Rechner</h3><p>Was dich Geräte kosten, die eigentlich aus sind.</p></div>
-<div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">☀️</span><h3>Lohnt sich ein Balkonkraftwerk?</h3><p>Ertrag, Ersparnis und wann es sich bezahlt macht.</p></div></div>
-</section>
-
-<section class="section wrap">
-  <h2>Ratgeber</h2>
-  <p class="sub">Kommen bald.</p>
-  <div class="tools">
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🔎</span><h3>Die größten Stromfresser im Haushalt</h3><p>Und wie du sie mit einem Messgerät findest.</p></div>
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">💡</span><h3>Wie viel Strom ist normal?</h3><p>Verbrauch nach Haushaltsgröße im Vergleich.</p></div>
-  </div>
-</section>
-
-<section class="section wrap">
-  <div class="zookie-box">
-    <img src="../assets/img/zookie-skeptisch.webp" alt="Zookie schaut skeptisch" width="465" height="560" loading="lazy">
-    <div>
-      <h2>Zookies Faustregel</h2>
-      <p>Alles, was heizt oder kühlt, kostet viel. Alles, was nur leuchtet oder rechnet, meist wenig. Fang beim Sparen also bei Heizlüfter, Trockner und Backofen an, nicht bei der LED-Lampe.</p>
+<section class="page-card frame" aria-labelledby="titel">
+  <div class="paper zig-bottom">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="inner">
+      <div>
+        <h1 id="titel" data-in>Strom sparen im Haushalt</h1>
+        <p class="lead" data-in="80">Welches Gerät frisst wie viel, was kostet das im Jahr, und wo lohnt sich Sparen wirklich? Hier rechnest du es aus, statt zu raten.</p>
+        <a class="back-link" href="stromkosten-rechner/" data-in="160">Gleich losrechnen</a>
+      </div>
+      <img class="mascot" src="../assets/img/zookie-skeptisch.webp" alt="Zookie schaut skeptisch" width="465" height="560">
     </div>
   </div>
 </section>
 
-</main>
-<footer class="site-foot wrap">
-  <div>Links mit dem Hinweis „Anzeige“ sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts.</div>
-  <nav aria-label="Fußzeile">
-    <a href="../">Start</a>
-    <a href="../strom/">Strom sparen</a>
-    <a href="../strom/stromkosten-rechner/">Stromkosten-Rechner</a>
-    <a href="../impressum/">Impressum</a>
-    <a href="../datenschutz/">Datenschutz</a>
-  </nav>
-</footer>
+<section class="receipt-wrap frame" aria-labelledby="liste-titel">
+  <div class="receipt-side">
+    <h2 id="liste-titel" data-in>Zookies Faustregel</h2>
+    <p data-in="80">Alles, was heizt oder kühlt, kostet viel. Alles, was nur leuchtet oder rechnet, meist wenig. Fang beim Sparen also bei Heizlüfter, Trockner und Backofen an, nicht bei der LED-Lampe.</p>
+    <img src="../assets/img/zookie-stopp.webp" alt="Zookie hebt die Hände: Stopp" width="655" height="560" loading="lazy" data-in="160">
+  </div>
+  <div class="receipt paper zig-both">
+    <div class="head" data-in>
+      <p class="shop">Strom sparen</p>
+      <p>Rechner und Ratgeber · Stand 13.12.2026</p>
+    </div>
+    <div class="group" data-in><h3>Rechner</h3><div class="line"><span class="name"><a href="../strom/stromkosten-rechner/">Stromkosten-Rechner</a></span><span class="val"><a href="../strom/stromkosten-rechner/">jetzt rechnen</a></span><span class="desc">Was kostet dein Fernseher, Kühlschrank oder Heizlüfter pro Jahr?</span></div>
+<div class="line later"><span class="name">Heißluftfritteuse oder Backofen?</span><span class="val">bald</span><span class="desc">Was ist für dein Essen wirklich günstiger?</span></div>
+<div class="line later"><span class="name">Standby-Rechner</span><span class="val">bald</span><span class="desc">Was dich Geräte kosten, die eigentlich aus sind.</span></div>
+<div class="line later"><span class="name">Lohnt sich ein Balkonkraftwerk?</span><span class="val">bald</span><span class="desc">Ertrag, Ersparnis und wann es sich bezahlt macht.</span></div></div>
+    <div class="group" data-in><h3>Ratgeber</h3><div class="line later"><span class="name">Die größten Stromfresser im Haushalt</span><span class="val">bald</span><span class="desc">Und wie du sie mit einem Messgerät findest.</span></div>
+<div class="line later"><span class="name">Wie viel Strom ist normal?</span><span class="val">bald</span><span class="desc">Verbrauch nach Haushaltsgröße im Vergleich.</span></div></div>
+    <div class="total perf"><span class="label">Summe</span><span class="sum">0,00 €</span></div>
+    <p class="foot">Alles kostenlos, ohne Anmeldung.</p>
+  </div>
+</section>
 
+<section class="scale frame" aria-labelledby="skala-titel">
+  <h2 id="skala-titel" data-in>Zookies Skala</h2>
+  <p class="intro" data-in="80">So reagiert Zookie auf die Jahreskosten eines Geräts. Der Rechner zeigt dir sein Gesicht gleich mit an.</p>
+  <ol><li data-in="0"><div class="pic"><img src="../assets/img/zookie-lacht-traenen.webp" alt="Zookie: Peanuts!" width="500" height="560" loading="lazy"></div><p class="say">Peanuts!</p><p class="range">unter 10 € im Jahr</p></li><li data-in="70"><div class="pic"><img src="../assets/img/zookie-neutral.webp" alt="Zookie: Geht klar." width="500" height="560" loading="lazy"></div><p class="say">Geht klar.</p><p class="range">10 bis 40 €</p></li><li data-in="140"><div class="pic"><img src="../assets/img/zookie-skeptisch.webp" alt="Zookie: Läppert sich." width="500" height="560" loading="lazy"></div><p class="say">Läppert sich.</p><p class="range">40 bis 120 €</p></li><li data-in="210"><div class="pic"><img src="../assets/img/zookie-arme-verschraenkt.webp" alt="Zookie: Nicht amused." width="500" height="560" loading="lazy"></div><p class="say">Nicht amused.</p><p class="range">120 bis 300 €</p></li><li data-in="280"><div class="pic"><img src="../assets/img/zookie-geschockt.webp" alt="Zookie: Autsch!" width="500" height="560" loading="lazy"></div><p class="say">Autsch!</p><p class="range">über 300 €</p></li></ol>
+</section>
+
+</main>
+<footer class="frame">
+  <div class="foot-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="back paper zig-top">
+    <div class="cols">
+      <div>
+        <p class="bye">Bis zum nächsten Bon.</p>
+        <p class="msg">Lets-Try sammelt kleine Rechner und ehrliche Ratgeber, damit du vor dem Kauf weißt, was dich etwas wirklich kostet. Kostenlos, ohne Anmeldung, ohne Cookies.</p>
+      </div>
+      <div class="addr">
+        <img class="stamp" src="../assets/img/zookie-kopf.webp" alt="Zookie als Briefmarke" width="160" height="160" loading="lazy">
+        <a href="../strom/">Strom sparen</a>
+        <a href="../strom/stromkosten-rechner/">Stromkosten-Rechner</a>
+        <a href="https://www.pinterest.de/letstrydeals/" rel="noopener">Pinterest</a>
+        <a href="https://www.instagram.com/letstrydeals" rel="noopener">Instagram</a>
+        <a href="../impressum/">Impressum</a>
+        <a href="../datenschutz/">Datenschutz</a>
+      </div>
+    </div>
+    <p class="imprint">© 2026 lets-try.it · Links mit dem Hinweis „Anzeige“ sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

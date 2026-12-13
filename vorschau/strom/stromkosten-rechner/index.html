@@ -17,116 +17,124 @@
 <meta property="og:image" content="https://lets-try.it/vorschau/assets/img/og-standard.png">
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stromkosten-Rechner", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle", "inLanguage": "de-DE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://lets-try.it/strom/stromkosten-rechner/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Grundpreis meines Stromtarifs enthalten?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Rechner nutzt nur den Arbeitspreis pro Kilowattstunde. Den Grundpreis zahlst du unabhängig davon, wie viel ein einzelnes Gerät verbraucht."}}, {"@type": "Question", "name": "Warum stimmt das Typenschild nicht mit dem Verbrauch überein?", "acceptedAnswer": {"@type": "Answer", "text": "Auf dem Typenschild steht die Höchstleistung. Geräte mit Thermostat wie Backofen, Heißluftfritteuse oder Kühlschrank heizen oder kühlen nicht durchgehend, sondern schalten zwischendurch ab. Im Schnitt brauchen sie deshalb weniger."}}, {"@type": "Question", "name": "Wie rechne ich die kWh pro Jahr vom Energielabel in Watt um?", "acceptedAnswer": {"@type": "Answer", "text": "Teile die kWh pro Jahr durch 8,76. Ein Kühlschrank mit 150 kWh im Jahr entspricht also rund 17 Watt im Dauerbetrieb."}}, {"@type": "Question", "name": "Werden meine Eingaben gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Rechner läuft komplett in deinem Browser. Es werden keine Daten gespeichert oder an uns geschickt, und es gibt keine Cookies."}}]}]</script>
 </head>
 <body>
-<div class="preview-bar">Vorschau – noch nicht veröffentlicht</div>
-<header class="site-head wrap">
+<div class="preview">Vorschau – noch nicht veröffentlicht</div>
+<header class="bar frame">
   <a class="logo" href="../../" aria-label="Lets-Try Startseite"><img src="../../assets/logo.png" alt="Lets-Try" width="971" height="149"></a>
-  <div class="head-search"><span class="ad-label">Anzeige</span><form class="search-form small" action="https://www.amazon.de/s" method="get" target="_blank" rel="sponsored noopener" role="search">
+  <div class="bar-search"><form class="search" action="https://www.amazon.de/s" method="get" target="_blank" role="search">
   <input type="hidden" name="tag" value="letstryit00a-21">
   <label for="kopf-suche" class="visually-hidden">Suchbegriff für die Amazon-Suche</label>
-  <input type="search" id="kopf-suche" name="k" placeholder="Amazon-Suche" required>
-  <button class="btn btn-primary" type="submit">Suchen</button>
-</form></div>
+  <input type="search" id="kopf-suche" name="k" placeholder="Bei Amazon suchen …" required>
+  <button class="btn" type="submit">Suchen</button>
+</form><p class="disclose"><strong>Anzeige:</strong> öffnet Amazon mit Partnerlink</p></div>
   <nav aria-label="Hauptmenü">
     <a href="../../strom/" aria-current="page">Strom sparen</a>
-    <a href="../../#themen">Alle Themen</a>
+    <a href="../../#kassenzettel">Alle Werkzeuge</a>
+    <a href="../../#zookie">Über Zookie</a>
   </nav>
 </header>
 <main>
 
-<section class="page-head wrap">
-  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Strom sparen</a> › Stromkosten-Rechner</div>
-  <h1>Stromkosten-Rechner: Was kostet dein Gerät pro Jahr?</h1>
-  <p>Gerät auswählen oder Watt eintragen, Nutzungsdauer angeben, fertig. Du siehst sofort die Kosten pro Tag, Monat und Jahr.</p>
-</section>
-
-<section class="wrap">
-  <div class="calc">
-    <form class="panel stack" onsubmit="return false" aria-label="Eingaben">
-      <h2>Dein Gerät</h2>
+<section class="page-card frame" aria-labelledby="titel">
+  <div class="paper zig-bottom">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="inner">
       <div>
-        <label for="geraet">Gerät</label>
-        <select id="geraet"></select>
-        <div class="field-hint">Die Vorschläge sind Richtwerte. Du kannst alles anpassen.</div>
+        <h1 id="titel" data-in>Stromkosten-Rechner</h1>
+        <p class="lead" data-in="80">Was kostet dein Gerät pro Jahr? Gerät auswählen oder Watt eintragen, Nutzung angeben. Zookie druckt dir den Bon.</p>
+        <a class="back-link" href="../" data-in="160">Zurück zu Strom sparen</a>
       </div>
-      <div>
-        <label for="watt">Leistung</label>
-        <div class="inline-unit"><input type="number" id="watt" inputmode="decimal" min="0" step="1"><span>Watt</span></div>
-      </div>
-      <div>
-        <span style="display:block;font-weight:700;font-size:16px;margin-bottom:6px">Nutzung pro Tag</span>
-        <div class="grid-2">
-          <div><label for="stunden" class="sr" style="position:absolute;left:-9999px">Stunden</label>
-            <div class="inline-unit"><input type="number" id="stunden" inputmode="decimal" min="0" max="24" step="1"><span>Std.</span></div></div>
-          <div><label for="minuten" class="sr" style="position:absolute;left:-9999px">Minuten</label>
-            <div class="inline-unit"><input type="number" id="minuten" inputmode="decimal" min="0" max="59" step="5"><span>Min.</span></div></div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label for="tage">Tage pro Woche</label>
-          <input type="number" id="tage" inputmode="numeric" min="0" max="7" step="1">
-        </div>
-        <div>
-          <label for="preis">Strompreis</label>
-          <div class="inline-unit"><input type="number" id="preis" inputmode="decimal" min="0" step="0.1" value="37"><span>ct/kWh</span></div>
-        </div>
-      </div>
-      <div class="field-hint">37 ct ist der durchschnittliche Haushaltsstrompreis 2026. Deinen genauen Arbeitspreis findest du auf deiner Stromrechnung.</div>
-    </form>
-
-    <div class="panel result" aria-live="polite">
-      <div class="big-label">Kosten pro Jahr</div>
-      <div class="big" id="kosten-jahr">–</div>
-      <div class="big-label">Das sind <span id="doener">–</span> im Jahr.</div>
-      <dl>
-        <dt>pro Monat</dt><dd id="kosten-monat">–</dd>
-        <dt>pro Tag</dt><dd id="kosten-tag">–</dd>
-        <dt>Verbrauch pro Jahr</dt><dd id="kwh-jahr">–</dd>
-      </dl>
-      <div class="verdict">
-        <img id="verdict-img" data-base="../../assets/img/" src="../../assets/img/zookie-neutral.webp" alt="Zookies Reaktion" width="96" height="116">
-        <p><strong id="verdict-title">–</strong> <span id="verdict-text"></span></p>
-      </div>
-      <div style="margin-top:18px"><button type="button" class="btn btn-ghost btn-small" id="hinzufuegen">+ Zur Geräteliste hinzufügen</button></div>
-      <div class="list-box" id="liste" hidden>
-        <table>
-          <thead><tr><th>Gerät</th><th class="num">pro Jahr</th><th></th></tr></thead>
-          <tbody id="liste-body"></tbody>
-          <tfoot><tr><td>Zusammen</td><td class="num" id="liste-summe">–</td><td></td></tr></tfoot>
-        </table>
-      </div>
+      <img class="mascot" src="../../assets/img/zookie-neutral.webp" alt="Zookie" width="464" height="560">
     </div>
   </div>
-
-  <div class="tip" id="geraete-tipp" hidden><p><strong>Zookies Spar-Tipp:</strong> <span id="geraete-tipp-text"></span></p></div>
 </section>
 
-<article class="wrap narrow prose">
-  <h2>So rechnest du Stromkosten selbst aus</h2>
+<section class="calc frame" aria-label="Rechner">
+  <form onsubmit="return false" aria-labelledby="eingabe-titel">
+    <h2 id="eingabe-titel" data-in>Dein Gerät</h2>
+    <div>
+      <label for="geraet">Gerät</label>
+      <select id="geraet"></select>
+      <p class="hint">Die Vorschläge sind Richtwerte. Du kannst alles anpassen.</p>
+    </div>
+    <div>
+      <label for="watt">Leistung</label>
+      <div class="unit"><input type="number" id="watt" inputmode="decimal" min="0" step="1"><span>Watt</span></div>
+    </div>
+    <div>
+      <span class="label" id="nutzung-label">Nutzung pro Tag</span>
+      <div class="two" role="group" aria-labelledby="nutzung-label">
+        <div class="unit"><label for="stunden" class="visually-hidden">Stunden</label><input type="number" id="stunden" inputmode="decimal" min="0" max="24" step="1"><span>Std.</span></div>
+        <div class="unit"><label for="minuten" class="visually-hidden">Minuten</label><input type="number" id="minuten" inputmode="decimal" min="0" max="59" step="5"><span>Min.</span></div>
+      </div>
+    </div>
+    <div class="two">
+      <div><label for="tage">Tage pro Woche</label><input type="number" id="tage" inputmode="numeric" min="0" max="7" step="1"></div>
+      <div><label for="preis">Strompreis</label><div class="unit"><input type="number" id="preis" inputmode="decimal" min="0" step="0.1" value="37" aria-describedby="preis-hint"><span>ct/kWh</span></div></div>
+    </div>
+    <p class="hint" id="preis-hint">37 ct ist der durchschnittliche Haushaltsstrompreis 2026. Deinen genauen Arbeitspreis findest du auf deiner Stromrechnung.</p>
+    <button type="button" class="btn add" id="hinzufuegen">Auf die Geräteliste setzen</button>
+  </form>
+
+  <div class="bon paper zig-both" aria-live="polite" data-in="120">
+    <div class="head"><p class="shop">Zookies Bon</p><p>Stromkosten · Richtwerte ohne Gewähr</p></div>
+    <div class="grand perf"><span class="label">Summe pro Jahr</span><span class="sum" id="kosten-jahr">–</span></div>
+    <p class="doener" id="doener"></p>
+    <div class="rows perf">
+      <div class="row"><span>Gerät</span><span class="val" id="bon-geraet">–</span></div>
+      <div class="row"><span>Leistung</span><span class="val" id="bon-watt">–</span></div>
+      <div class="row"><span>Nutzung</span><span class="val" id="bon-nutzung">–</span></div>
+      <div class="row"><span>Verbrauch pro Jahr</span><span class="val" id="bon-kwh">–</span></div>
+      <div class="row"><span>Strompreis pro kWh</span><span class="val" id="bon-preis">–</span></div>
+      <div class="row"><span>pro Monat</span><span class="val" id="kosten-monat">–</span></div>
+      <div class="row"><span>pro Tag</span><span class="val" id="kosten-tag">–</span></div>
+    </div>
+    <div class="verdict">
+      <img id="verdict-img" data-base="../../assets/img/" src="../../assets/img/zookie-neutral.webp" alt="Zookies Reaktion" width="88" height="100">
+      <p><strong id="verdict-title">–</strong> <span id="verdict-text"></span></p>
+    </div>
+    <div class="list perf" id="liste" hidden>
+      <h3>Deine Geräteliste</h3>
+      <div id="liste-body"></div>
+      <div class="grand"><span class="label">Zusammen pro Jahr</span><span class="sum" id="liste-summe">–</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="frame"><p class="tip-band" id="geraete-tipp" hidden><strong>Zookies Spar-Tipp:</strong> <span id="geraete-tipp-text"></span></p></div>
+
+<section class="scale frame" aria-labelledby="skala-titel">
+  <h2 id="skala-titel" data-in>Zookies Skala</h2>
+  <p class="intro" data-in="80">So reagiert Zookie auf die Jahreskosten eines Geräts. Der Rechner zeigt dir sein Gesicht gleich mit an.</p>
+  <ol><li data-in="0"><div class="pic"><img src="../../assets/img/zookie-lacht-traenen.webp" alt="Zookie: Peanuts!" width="500" height="560" loading="lazy"></div><p class="say">Peanuts!</p><p class="range">unter 10 € im Jahr</p></li><li data-in="70"><div class="pic"><img src="../../assets/img/zookie-neutral.webp" alt="Zookie: Geht klar." width="500" height="560" loading="lazy"></div><p class="say">Geht klar.</p><p class="range">10 bis 40 €</p></li><li data-in="140"><div class="pic"><img src="../../assets/img/zookie-skeptisch.webp" alt="Zookie: Läppert sich." width="500" height="560" loading="lazy"></div><p class="say">Läppert sich.</p><p class="range">40 bis 120 €</p></li><li data-in="210"><div class="pic"><img src="../../assets/img/zookie-arme-verschraenkt.webp" alt="Zookie: Nicht amused." width="500" height="560" loading="lazy"></div><p class="say">Nicht amused.</p><p class="range">120 bis 300 €</p></li><li data-in="280"><div class="pic"><img src="../../assets/img/zookie-geschockt.webp" alt="Zookie: Autsch!" width="500" height="560" loading="lazy"></div><p class="say">Autsch!</p><p class="range">über 300 €</p></li></ol>
+</section>
+
+
+<article class="prose frame" aria-labelledby="formel-titel">
+  <h2 id="formel-titel" data-in>So rechnest du selbst</h2>
   <p>Die Formel ist einfacher, als sie aussieht:</p>
-  <p><strong>Watt × Stunden ÷ 1.000 = Kilowattstunden (kWh)</strong><br>
-     <strong>kWh × Strompreis = Kosten</strong></p>
+  <p class="formula" data-in="80">Watt × Stunden ÷ 1.000 = Kilowattstunden<br>Kilowattstunden × Strompreis = Kosten</p>
   <p>Ein Beispiel: Eine Heißluftfritteuse mit durchschnittlich 1.200 Watt läuft 30 Minuten, an 4 Tagen pro Woche. Das sind 1.200 × 0,5 ÷ 1.000 = 0,6 kWh pro Nutzung. Aufs Jahr gerechnet ergibt das rund 125 kWh, bei 37 Cent pro kWh also etwa 46,30 € im Jahr.</p>
 
-  <h2>Woher weiß ich, wie viel Watt mein Gerät hat?</h2>
+  <h2 data-in>Wie viel Watt hat mein Gerät?</h2>
   <ul>
     <li><strong>Typenschild:</strong> Dort steht die Höchstleistung. Geräte mit Thermostat brauchen im Schnitt weniger.</li>
     <li><strong>Energielabel:</strong> Bei Kühlschränken, Fernsehern oder Waschmaschinen steht dort der Verbrauch in kWh pro Jahr oder pro 100 Waschgänge.</li>
     <li><strong>Am genauesten: messen.</strong> Ein Strommessgerät kommt zwischen Steckdose und Gerät und zeigt dir, was das Gerät wirklich verbraucht, auch im Standby.</li>
   </ul>
-  <div class="tip">
-    <p><span class="ad-label">Anzeige</span><strong>Strommessgeräte</strong> gibt es schon für wenig Geld. Damit findest du die echten Stromfresser in deinem Haushalt.
-    <a href="https://www.amazon.de/s?k=Strommessger%C3%A4t+Steckdose&tag=letstryit00a-21" rel="sponsored nofollow noopener" target="_blank">Strommessgeräte bei Amazon ansehen →</a></p>
+  <div class="ad" data-in>
+    <p><strong>Anzeige:</strong> Strommessgeräte gibt es schon für wenig Geld. Damit findest du die echten Stromfresser in deinem Haushalt.</p>
+    <p><a href="https://www.amazon.de/s?k=Strommessger%C3%A4t+Steckdose&tag=letstryit00a-21" rel="sponsored nofollow noopener" target="_blank">Strommessgeräte bei Amazon ansehen</a></p>
   </div>
 
-  <h2>Welcher Strompreis ist der richtige?</h2>
-  <p>Im Rechner ist ein Strompreis von 37 Cent pro kWh voreingestellt. Das ist laut BDEW der durchschnittliche Strompreis für Haushalte im Jahr 2026 (Stand: Herbst 2026). Wer einen günstigen Neukundentarif hat, zahlt oft weniger, in der Grundversorgung meist mehr. Am genauesten ist der <strong>Arbeitspreis</strong> von deiner eigenen Stromrechnung.</p>
+  <h2 data-in>Welcher Strompreis stimmt?</h2>
+  <p>Im Rechner sind 37 Cent pro kWh voreingestellt. Das ist laut BDEW der durchschnittliche Strompreis für Haushalte im Jahr 2026 (Stand: Herbst 2026). Wer einen günstigen Neukundentarif hat, zahlt oft weniger, in der Grundversorgung meist mehr. Am genauesten ist der <strong>Arbeitspreis</strong> auf deiner eigenen Stromrechnung.</p>
 
-  <h2>Typische Verbrauchswerte im Überblick</h2>
+  <h2 data-in>Typische Verbrauchswerte</h2>
   <p>Richtwerte für die Leistung im Betrieb und eine typische Nutzung, gerechnet mit 37 ct/kWh. Dein Gerät kann deutlich abweichen.</p>
   <div style="overflow-x:auto">
   <table>
@@ -150,26 +158,38 @@
   </table>
   </div>
 
-  <h2>Häufige Fragen</h2>
+  <h2 data-in>Häufige Fragen</h2>
   <details><summary>Ist der Grundpreis meines Stromtarifs enthalten?</summary><p>Nein. Der Rechner nutzt nur den Arbeitspreis pro Kilowattstunde. Den Grundpreis zahlst du unabhängig davon, wie viel ein einzelnes Gerät verbraucht.</p></details>
 <details><summary>Warum stimmt das Typenschild nicht mit dem Verbrauch überein?</summary><p>Auf dem Typenschild steht die Höchstleistung. Geräte mit Thermostat wie Backofen, Heißluftfritteuse oder Kühlschrank heizen oder kühlen nicht durchgehend, sondern schalten zwischendurch ab. Im Schnitt brauchen sie deshalb weniger.</p></details>
 <details><summary>Wie rechne ich die kWh pro Jahr vom Energielabel in Watt um?</summary><p>Teile die kWh pro Jahr durch 8,76. Ein Kühlschrank mit 150 kWh im Jahr entspricht also rund 17 Watt im Dauerbetrieb.</p></details>
 <details><summary>Werden meine Eingaben gespeichert?</summary><p>Nein. Der Rechner läuft komplett in deinem Browser. Es werden keine Daten gespeichert oder an uns geschickt, und es gibt keine Cookies.</p></details>
 
-  <p class="note">Stand: 13.12.2026. Strompreis-Quelle: <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener" target="_blank">BDEW-Strompreisanalyse</a>. Alle Angaben ohne Gewähr.</p>
+  <p class="source">Stand: 13.12.2026. Strompreis-Quelle: <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener" target="_blank">BDEW-Strompreisanalyse</a>. Alle Angaben ohne Gewähr.</p>
 </article>
 
 </main>
-<footer class="site-foot wrap">
-  <div>Links mit dem Hinweis „Anzeige“ sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts.</div>
-  <nav aria-label="Fußzeile">
-    <a href="../../">Start</a>
-    <a href="../../strom/">Strom sparen</a>
-    <a href="../../strom/stromkosten-rechner/">Stromkosten-Rechner</a>
-    <a href="../../impressum/">Impressum</a>
-    <a href="../../datenschutz/">Datenschutz</a>
-  </nav>
+<footer class="frame">
+  <div class="foot-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="back paper zig-top">
+    <div class="cols">
+      <div>
+        <p class="bye">Bis zum nächsten Bon.</p>
+        <p class="msg">Lets-Try sammelt kleine Rechner und ehrliche Ratgeber, damit du vor dem Kauf weißt, was dich etwas wirklich kostet. Kostenlos, ohne Anmeldung, ohne Cookies.</p>
+      </div>
+      <div class="addr">
+        <img class="stamp" src="../../assets/img/zookie-kopf.webp" alt="Zookie als Briefmarke" width="160" height="160" loading="lazy">
+        <a href="../../strom/">Strom sparen</a>
+        <a href="../../strom/stromkosten-rechner/">Stromkosten-Rechner</a>
+        <a href="https://www.pinterest.de/letstrydeals/" rel="noopener">Pinterest</a>
+        <a href="https://www.instagram.com/letstrydeals" rel="noopener">Instagram</a>
+        <a href="../../impressum/">Impressum</a>
+        <a href="../../datenschutz/">Datenschutz</a>
+      </div>
+    </div>
+    <p class="imprint">© 2026 lets-try.it · Links mit dem Hinweis „Anzeige“ sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+  </div>
 </footer>
+<script src="../../assets/site.js" defer></script>
 <script src="../../assets/stromkosten-daten.js" defer></script>
 <script src="../../assets/stromkosten.js" defer></script>
 </body>
