@@ -1,0 +1,28 @@
+# Lädt den Ordner vorschau/ nach lets-try.it/vorschau/ hoch,
+# sobald sich darin etwas ändert.
+name: Vorschau hochladen
+
+on:
+  push:
+    branches: [main]
+    paths: ["vorschau/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ftp-vorschau
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Per FTP hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./vorschau/
+          server-dir: ${{ secrets.FTP_ROOT }}vorschau/

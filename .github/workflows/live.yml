@@ -1,0 +1,32 @@
+# Lädt den Ordner live/ nach lets-try.it hoch (die echte Seite),
+# sobald sich darin etwas ändert. In live/ kommt nur, was freigegeben ist.
+name: Live-Seite hochladen
+
+on:
+  push:
+    branches: [main]
+    paths: ["live/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ftp-live
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Per FTP hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./live/
+          server-dir: ${{ secrets.FTP_ROOT }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            vorschau/**
