@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stromkosten-Rechner: Was kostet mein Gerät pro Jahr? | Lets-Try</title>
+<meta name="description" content="Kostenloser Stromkosten-Rechner: Gerät wählen oder Watt eintragen und sofort sehen, was es pro Tag, Monat und Jahr kostet. Mit Richtwerten für typische Haushaltsgeräte.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://lets-try.it/strom/stromkosten-rechner/">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Lets-Try">
+<meta property="og:title" content="Stromkosten-Rechner: Was kostet mein Gerät pro Jahr? | Lets-Try">
+<meta property="og:description" content="Kostenloser Stromkosten-Rechner: Gerät wählen oder Watt eintragen und sofort sehen, was es pro Tag, Monat und Jahr kostet. Mit Richtwerten für typische Haushaltsgeräte.">
+<meta property="og:url" content="https://lets-try.it/strom/stromkosten-rechner/">
+<meta property="og:image" content="https://lets-try.it/vorschau/assets/img/og-standard.png">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stromkosten-Rechner", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle", "inLanguage": "de-DE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://lets-try.it/strom/stromkosten-rechner/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Grundpreis meines Stromtarifs enthalten?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Rechner nutzt nur den Arbeitspreis pro Kilowattstunde. Den Grundpreis zahlst du unabhängig davon, wie viel ein einzelnes Gerät verbraucht."}}, {"@type": "Question", "name": "Warum stimmt das Typenschild nicht mit dem Verbrauch überein?", "acceptedAnswer": {"@type": "Answer", "text": "Auf dem Typenschild steht die Höchstleistung. Geräte mit Thermostat wie Backofen, Heißluftfritteuse oder Kühlschrank heizen oder kühlen nicht durchgehend, sondern schalten zwischendurch ab. Im Schnitt brauchen sie deshalb weniger."}}, {"@type": "Question", "name": "Wie rechne ich die kWh pro Jahr vom Energielabel in Watt um?", "acceptedAnswer": {"@type": "Answer", "text": "Teile die kWh pro Jahr durch 8,76. Ein Kühlschrank mit 150 kWh im Jahr entspricht also rund 17 Watt im Dauerbetrieb."}}, {"@type": "Question", "name": "Werden meine Eingaben gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Rechner läuft komplett in deinem Browser. Es werden keine Daten gespeichert oder an uns geschickt, und es gibt keine Cookies."}}]}]</script>
+</head>
+<body>
+<div class="preview-bar">Vorschau – noch nicht veröffentlicht</div>
+<header class="site-head wrap">
+  <a class="logo" href="../../" aria-label="Lets-Try Startseite"><img src="../../assets/logo.png" alt="Lets-Try" width="971" height="149"></a>
+  <nav aria-label="Hauptmenü">
+    <a href="../../#werkzeuge">Werkzeuge</a>
+    <a href="../../strom/stromkosten-rechner/" aria-current="page">Stromkosten-Rechner</a>
+  </nav>
+</header>
+<main>
+
+<section class="page-head wrap">
+  <div class="crumbs"><a href="../../">Start</a> › Strom</div>
+  <h1>Stromkosten-Rechner: Was kostet dein Gerät pro Jahr?</h1>
+  <p>Gerät auswählen oder Watt eintragen, Nutzungsdauer angeben, fertig. Du siehst sofort die Kosten pro Tag, Monat und Jahr.</p>
+</section>
+
+<section class="wrap">
+  <div class="calc">
+    <form class="panel stack" onsubmit="return false" aria-label="Eingaben">
+      <h2>Dein Gerät</h2>
+      <div>
+        <label for="geraet">Gerät</label>
+        <select id="geraet"></select>
+        <div class="field-hint">Die Vorschläge sind Richtwerte. Du kannst alles anpassen.</div>
+      </div>
+      <div>
+        <label for="watt">Leistung</label>
+        <div class="inline-unit"><input type="number" id="watt" inputmode="decimal" min="0" step="1"><span>Watt</span></div>
+      </div>
+      <div>
+        <span style="display:block;font-weight:700;font-size:16px;margin-bottom:6px">Nutzung pro Tag</span>
+        <div class="grid-2">
+          <div><label for="stunden" class="sr" style="position:absolute;left:-9999px">Stunden</label>
+            <div class="inline-unit"><input type="number" id="stunden" inputmode="decimal" min="0" max="24" step="1"><span>Std.</span></div></div>
+          <div><label for="minuten" class="sr" style="position:absolute;left:-9999px">Minuten</label>
+            <div class="inline-unit"><input type="number" id="minuten" inputmode="decimal" min="0" max="59" step="5"><span>Min.</span></div></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="tage">Tage pro Woche</label>
+          <input type="number" id="tage" inputmode="numeric" min="0" max="7" step="1">
+        </div>
+        <div>
+          <label for="preis">Strompreis</label>
+          <div class="inline-unit"><input type="number" id="preis" inputmode="decimal" min="0" step="0.1" value="37"><span>ct/kWh</span></div>
+        </div>
+      </div>
+      <div class="field-hint">37 ct ist der durchschnittliche Haushaltsstrompreis 2026. Deinen genauen Arbeitspreis findest du auf deiner Stromrechnung.</div>
+    </form>
+
+    <div class="panel result" aria-live="polite">
+      <div class="big-label">Kosten pro Jahr</div>
+      <div class="big" id="kosten-jahr">–</div>
+      <div class="big-label">Das sind <span id="doener">–</span> im Jahr.</div>
+      <dl>
+        <dt>pro Monat</dt><dd id="kosten-monat">–</dd>
+        <dt>pro Tag</dt><dd id="kosten-tag">–</dd>
+        <dt>Verbrauch pro Jahr</dt><dd id="kwh-jahr">–</dd>
+      </dl>
+      <div class="verdict">
+        <img id="verdict-img" data-base="../../assets/img/" src="../../assets/img/zookie-neutral.webp" alt="Zookies Reaktion" width="96" height="116">
+        <p><strong id="verdict-title">–</strong> <span id="verdict-text"></span></p>
+      </div>
+      <div style="margin-top:18px"><button type="button" class="btn btn-ghost btn-small" id="hinzufuegen">+ Zur Geräteliste hinzufügen</button></div>
+      <div class="list-box" id="liste" hidden>
+        <table>
+          <thead><tr><th>Gerät</th><th class="num">pro Jahr</th><th></th></tr></thead>
+          <tbody id="liste-body"></tbody>
+          <tfoot><tr><td>Zusammen</td><td class="num" id="liste-summe">–</td><td></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" id="geraete-tipp" hidden><p><strong>Zookies Spar-Tipp:</strong> <span id="geraete-tipp-text"></span></p></div>
+</section>
+
+<article class="wrap narrow prose">
+  <h2>So rechnest du Stromkosten selbst aus</h2>
+  <p>Die Formel ist einfacher, als sie aussieht:</p>
+  <p><strong>Watt × Stunden ÷ 1.000 = Kilowattstunden (kWh)</strong><br>
+     <strong>kWh × Strompreis = Kosten</strong></p>
+  <p>Ein Beispiel: Eine Heißluftfritteuse mit durchschnittlich 1.200 Watt läuft 30 Minuten, an 4 Tagen pro Woche. Das sind 1.200 × 0,5 ÷ 1.000 = 0,6 kWh pro Nutzung. Aufs Jahr gerechnet ergibt das rund 125 kWh, bei 37 Cent pro kWh also etwa 46,30 € im Jahr.</p>
+
+  <h2>Woher weiß ich, wie viel Watt mein Gerät hat?</h2>
+  <ul>
+    <li><strong>Typenschild:</strong> Dort steht die Höchstleistung. Geräte mit Thermostat brauchen im Schnitt weniger.</li>
+    <li><strong>Energielabel:</strong> Bei Kühlschränken, Fernsehern oder Waschmaschinen steht dort der Verbrauch in kWh pro Jahr oder pro 100 Waschgänge.</li>
+    <li><strong>Am genauesten: messen.</strong> Ein Strommessgerät kommt zwischen Steckdose und Gerät und zeigt dir, was das Gerät wirklich verbraucht, auch im Standby.</li>
+  </ul>
+  <div class="tip">
+    <p><span class="ad-label">Anzeige</span><strong>Strommessgeräte</strong> gibt es schon für wenig Geld. Damit findest du die echten Stromfresser in deinem Haushalt.
+    <a href="https://www.amazon.de/s?k=Strommessger%C3%A4t+Steckdose&tag=letstryit00a-21" rel="sponsored nofollow noopener" target="_blank">Strommessgeräte bei Amazon ansehen →</a></p>
+  </div>
+
+  <h2>Welcher Strompreis ist der richtige?</h2>
+  <p>Im Rechner ist ein Strompreis von 37 Cent pro kWh voreingestellt. Das ist laut BDEW der durchschnittliche Strompreis für Haushalte im Jahr 2026 (Stand: Herbst 2026). Wer einen günstigen Neukundentarif hat, zahlt oft weniger, in der Grundversorgung meist mehr. Am genauesten ist der <strong>Arbeitspreis</strong> von deiner eigenen Stromrechnung.</p>
+
+  <h2>Typische Verbrauchswerte im Überblick</h2>
+  <p>Richtwerte für die Leistung im Betrieb und eine typische Nutzung, gerechnet mit 37 ct/kWh. Dein Gerät kann deutlich abweichen.</p>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Gerät</th><th class="num">pro Jahr</th><th class="num">Leistung</th><th>Nutzung</th></tr></thead>
+    <tbody>
+<tr><td>Wasserkocher</td><td class="num"><strong>45,02 €</strong></td><td class="num">2.000 W</td><td>10 Min. am Tag</td></tr>
+<tr><td>Heißluftfritteuse</td><td class="num"><strong>46,30 €</strong></td><td class="num">1.200 W</td><td>30 Min., 4 Tage/Woche</td></tr>
+<tr><td>Backofen (Umluft)</td><td class="num"><strong>43,41 €</strong></td><td class="num">1.000 W</td><td>45 Min., 3 Tage/Woche</td></tr>
+<tr><td>Kühlschrank</td><td class="num"><strong>55,10 €</strong></td><td class="num">17 W</td><td>rund um die Uhr</td></tr>
+<tr><td>Waschmaschine (1 Std. pro Waschgang)</td><td class="num"><strong>46,30 €</strong></td><td class="num">800 W</td><td>1 Std., 3 Tage/Woche</td></tr>
+<tr><td>Wäschetrockner (Wärmepumpe)</td><td class="num"><strong>54,02 €</strong></td><td class="num">700 W</td><td>2 Std., 2 Tage/Woche</td></tr>
+<tr><td>Fernseher (55 Zoll, LED)</td><td class="num"><strong>43,22 €</strong></td><td class="num">80 W</td><td>4 Std. am Tag</td></tr>
+<tr><td>Spielkonsole (aktuelle Generation)</td><td class="num"><strong>54,02 €</strong></td><td class="num">200 W</td><td>2 Std. am Tag</td></tr>
+<tr><td>Gaming-PC</td><td class="num"><strong>141,80 €</strong></td><td class="num">350 W</td><td>3 Std. am Tag</td></tr>
+<tr><td>Laptop</td><td class="num"><strong>26,05 €</strong></td><td class="num">45 W</td><td>6 Std., 5 Tage/Woche</td></tr>
+<tr><td>WLAN-Router</td><td class="num"><strong>32,41 €</strong></td><td class="num">10 W</td><td>rund um die Uhr</td></tr>
+<tr><td>Heizlüfter</td><td class="num"><strong>385,86 €</strong></td><td class="num">2.000 W</td><td>2 Std., 5 Tage/Woche</td></tr>
+<tr><td>Föhn</td><td class="num"><strong>40,52 €</strong></td><td class="num">1.800 W</td><td>10 Min. am Tag</td></tr>
+<tr><td>LED-Lampe</td><td class="num"><strong>5,40 €</strong></td><td class="num">8 W</td><td>5 Std. am Tag</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Häufige Fragen</h2>
+  <details><summary>Ist der Grundpreis meines Stromtarifs enthalten?</summary><p>Nein. Der Rechner nutzt nur den Arbeitspreis pro Kilowattstunde. Den Grundpreis zahlst du unabhängig davon, wie viel ein einzelnes Gerät verbraucht.</p></details>
+<details><summary>Warum stimmt das Typenschild nicht mit dem Verbrauch überein?</summary><p>Auf dem Typenschild steht die Höchstleistung. Geräte mit Thermostat wie Backofen, Heißluftfritteuse oder Kühlschrank heizen oder kühlen nicht durchgehend, sondern schalten zwischendurch ab. Im Schnitt brauchen sie deshalb weniger.</p></details>
+<details><summary>Wie rechne ich die kWh pro Jahr vom Energielabel in Watt um?</summary><p>Teile die kWh pro Jahr durch 8,76. Ein Kühlschrank mit 150 kWh im Jahr entspricht also rund 17 Watt im Dauerbetrieb.</p></details>
+<details><summary>Werden meine Eingaben gespeichert?</summary><p>Nein. Der Rechner läuft komplett in deinem Browser. Es werden keine Daten gespeichert oder an uns geschickt, und es gibt keine Cookies.</p></details>
+
+  <p class="note">Stand: 13.12.2026. Strompreis-Quelle: <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener" target="_blank">BDEW-Strompreisanalyse</a>. Alle Angaben ohne Gewähr.</p>
+</article>
+
+</main>
+<footer class="site-foot wrap">
+  <div>Links mit dem Hinweis „Anzeige“ sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts.</div>
+  <nav aria-label="Fußzeile">
+    <a href="../../">Start</a>
+    <a href="../../strom/stromkosten-rechner/">Stromkosten-Rechner</a>
+    <a href="../../impressum/">Impressum</a>
+    <a href="../../datenschutz/">Datenschutz</a>
+  </nav>
+</footer>
+<script src="../../assets/stromkosten-daten.js" defer></script>
+<script src="../../assets/stromkosten.js" defer></script>
+</body>
+</html>
