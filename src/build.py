@@ -60,6 +60,52 @@ STROM_PRESETS = [
 ]
 PREIS_CT = 37
 
+# ---------------------------------------------------------------- Themen & Werkzeuge
+THEMEN = [
+    dict(id="strom", name="Strom sparen", icon="⚡", url="strom/",
+         text="Was kosten deine Geräte wirklich, und wo lohnt sich Sparen?"),
+    dict(id="einkaufen", name="Clever einkaufen", icon="🛒", url=None,
+         text="Echte Rabatte erkennen, Grundpreise vergleichen, nicht reinfallen."),
+    dict(id="geschenke", name="Geschenke", icon="🎁", url=None,
+         text="Passende Ideen finden, ohne stundenlang zu suchen."),
+]
+WERKZEUGE = [
+    dict(thema="strom", name="Stromkosten-Rechner", icon="⚡", url="strom/stromkosten-rechner/", neu=True,
+         text="Was kostet dein Fernseher, Kühlschrank oder Heizlüfter pro Jahr?"),
+    dict(thema="strom", name="Heißluftfritteuse oder Backofen?", icon="🍟", url=None,
+         text="Was ist für dein Essen wirklich günstiger?"),
+    dict(thema="strom", name="Standby-Rechner", icon="🔌", url=None,
+         text="Was dich Geräte kosten, die eigentlich aus sind."),
+    dict(thema="strom", name="Lohnt sich ein Balkonkraftwerk?", icon="☀️", url=None,
+         text="Ertrag, Ersparnis und wann es sich bezahlt macht."),
+    dict(thema="einkaufen", name="Deal-Check", icon="🏷️", url=None,
+         text="Echter Rabatt oder Fake-Preis? Zookie sagt es dir."),
+    dict(thema="einkaufen", name="Grundpreis-Rechner", icon="⚖️", url=None,
+         text="Lohnt die Großpackung wirklich?"),
+]
+
+
+def karten(items, r, more=None):
+    out = []
+    for w in items:
+        if w.get("url"):
+            badge = '<span class="badge new">Neu</span>' if w.get("neu") else ""
+            out.append(f'<a class="tool" href="{r}{w["url"]}">{badge}<span class="icon" aria-hidden="true">{w["icon"]}</span>'
+                       f'<h3>{html.escape(w["name"])}</h3><p>{html.escape(w["text"])}</p><span class="go">{more or "Öffnen"} →</span></a>')
+        else:
+            out.append(f'<div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">{w["icon"]}</span>'
+                       f'<h3>{html.escape(w["name"])}</h3><p>{html.escape(w["text"])}</p></div>')
+    return '<div class="tools">' + "\n".join(out) + "</div>"
+
+
+def suchformular(css_class, input_id, placeholder="Amazon-Suche", button="Suchen"):
+    return f"""<form class="{css_class}" action="https://www.amazon.de/s" method="get" target="_blank" rel="sponsored noopener" role="search">
+  <input type="hidden" name="tag" value="{TAG}">
+  <label for="{input_id}" class="visually-hidden">Suchbegriff für die Amazon-Suche</label>
+  <input type="search" id="{input_id}" name="k" placeholder="{placeholder}" required>
+  <button class="btn btn-primary" type="submit">{button}</button>
+</form>"""
+
 
 def de_num(x, dec=0):
     s = f"{x:,.{dec}f}"
@@ -94,6 +140,9 @@ def page(path, title, description, body, *, depth, nav="", extra_head="", script
                    if PREVIEW else "")
     def cur(key):
         return ' aria-current="page"' if nav == key else ""
+    head_search = "" if nav == "start" else (
+        '<div class="head-search"><span class="ad-label">Anzeige</span>'
+        + suchformular("search-form small", "kopf-suche") + "</div>")
     script_tags = "\n".join(f'<script src="{r}{s}" defer></script>' for s in scripts)
     return f"""<!DOCTYPE html>
 <html lang="de">
@@ -121,9 +170,10 @@ def page(path, title, description, body, *, depth, nav="", extra_head="", script
 {preview_bar}
 <header class="site-head wrap">
   <a class="logo" href="{r or './'}" aria-label="Lets-Try Startseite"><img src="{r}assets/logo.png" alt="Lets-Try" width="971" height="149"></a>
+  {head_search}
   <nav aria-label="Hauptmenü">
-    <a href="{r or './'}#werkzeuge"{cur('werkzeuge')}>Werkzeuge</a>
-    <a href="{r}strom/stromkosten-rechner/"{cur('strom')}>Stromkosten-Rechner</a>
+    <a href="{r}strom/"{cur('strom')}>Strom sparen</a>
+    <a href="{r or './'}#themen"{cur('start')}>Alle Themen</a>
   </nav>
 </header>
 <main>
@@ -133,6 +183,7 @@ def page(path, title, description, body, *, depth, nav="", extra_head="", script
   <div>Links mit dem Hinweis „Anzeige“ sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts.</div>
   <nav aria-label="Fußzeile">
     <a href="{r or './'}">Start</a>
+    <a href="{r}strom/">Strom sparen</a>
     <a href="{r}strom/stromkosten-rechner/">Stromkosten-Rechner</a>
     <a href="{r}impressum/">Impressum</a>
     <a href="{r}datenschutz/">Datenschutz</a>
@@ -157,14 +208,25 @@ def jsonld(obj):
 
 # ---------------------------------------------------------------- Seiten
 def startseite():
+    neueste = [w for w in WERKZEUGE if w.get("url")]
+    themen = []
+    for t in THEMEN:
+        n = sum(1 for w in WERKZEUGE if w["thema"] == t["id"] and w.get("url"))
+        info = f"{n} Werkzeug{'e' if n != 1 else ''}" if n else "Kommt bald"
+        if t["url"]:
+            themen.append(f'<a class="tool theme" href="{t["url"]}"><span class="icon" aria-hidden="true">{t["icon"]}</span>'
+                          f'<h3>{t["name"]}</h3><p>{t["text"]}</p><span class="go">{info} →</span></a>')
+        else:
+            themen.append(f'<div class="tool theme soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">{t["icon"]}</span>'
+                          f'<h3>{t["name"]}</h3><p>{t["text"]}</p></div>')
     body = f"""
 <section class="hero wrap">
   <div>
-    <h1>Strom sparen.<br><span>Mit Köpfchen statt Kerzenlicht.</span></h1>
-    <p class="lead">Kleine Rechner, ehrliche Antworten: Was kostet dein Gerät wirklich – und wo lohnt sich Sparen? Zookie rechnet mit.</p>
-    <div class="buttons">
-      <a class="btn btn-primary" href="strom/stromkosten-rechner/">Stromkosten berechnen</a>
-      <a class="btn btn-ghost" href="#werkzeuge">Alle Werkzeuge</a>
+    <h1>Erst nachrechnen.<br><span>Dann kaufen.</span></h1>
+    <p class="lead">Such direkt bei Amazon oder lass Zookie vorher nachrechnen, ob sich das lohnt.</p>
+    <div class="hero-search">
+      {suchformular("search-form big", "start-suche", "Was suchst du?", "Bei Amazon suchen")}
+      <p class="note"><span class="ad-label">Anzeige</span>Die Suche öffnet Amazon mit unserem Partnerlink. Kaufst du dort etwas, bekommen wir eine kleine Provision. Dein Preis bleibt gleich.</p>
     </div>
   </div>
   <figure>
@@ -173,42 +235,18 @@ def startseite():
   </figure>
 </section>
 
-<section class="section wrap" id="werkzeuge">
-  <h2>Werkzeuge</h2>
-  <p class="sub">Kostenlos, ohne Anmeldung, ohne Cookies. Alles rechnet direkt in deinem Browser.</p>
+<section class="section wrap" id="themen">
+  <h2>Themen</h2>
+  <p class="sub">Rechner und Ratgeber, sortiert nach Thema. Kostenlos, ohne Anmeldung, ohne Cookies.</p>
   <div class="tools">
-    <a class="tool" href="strom/stromkosten-rechner/">
-      <span class="badge new">Neu</span>
-      <span class="icon" aria-hidden="true">⚡</span>
-      <h3>Stromkosten-Rechner</h3>
-      <p>Was kostet dein Fernseher, Kühlschrank oder Heizlüfter pro Jahr?</p>
-      <span class="go">Jetzt rechnen →</span>
-    </a>
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🍟</span>
-      <h3>Heißluftfritteuse oder Backofen?</h3><p>Was ist für dein Essen wirklich günstiger?</p></div>
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🔌</span>
-      <h3>Standby-Rechner</h3><p>Was dich Geräte kosten, die eigentlich aus sind.</p></div>
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🏷️</span>
-      <h3>Deal-Check</h3><p>Echter Rabatt oder Fake-Preis? Zookie sagt es dir.</p></div>
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">⚖️</span>
-      <h3>Grundpreis-Rechner</h3><p>Lohnt die Großpackung wirklich?</p></div>
-    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">☀️</span>
-      <h3>Lohnt sich ein Balkonkraftwerk?</h3><p>Ertrag, Ersparnis und wann es sich bezahlt macht.</p></div>
+    {"".join(themen)}
   </div>
 </section>
 
 <section class="section wrap">
-  <div class="search-box">
-    <h2>Du weißt schon, was du suchst?</h2>
-    <p class="sub" style="margin:0">Dann direkt bei Amazon suchen.</p>
-    <form action="https://www.amazon.de/s" method="get" target="_blank" rel="sponsored noopener">
-      <input type="hidden" name="tag" value="{TAG}">
-      <label class="sr" for="amazon-suche" style="position:absolute;left:-9999px">Suchbegriff</label>
-      <input type="search" id="amazon-suche" name="k" placeholder="z. B. Strommessgerät" required>
-      <button class="btn btn-primary" type="submit">Bei Amazon suchen</button>
-    </form>
-    <p class="note"><span class="ad-label">Anzeige</span>Die Suche öffnet Amazon mit unserem Partnerlink. Kaufst du dort etwas, bekommen wir eine kleine Provision. Dein Preis bleibt gleich.</p>
-  </div>
+  <h2>Neueste Werkzeuge</h2>
+  <p class="sub">Alles rechnet direkt in deinem Browser.</p>
+  {karten(neueste, "", "Jetzt rechnen")}
 </section>
 
 <section class="section wrap">
@@ -224,9 +262,48 @@ def startseite():
 """
     ld = jsonld({"@context": "https://schema.org", "@type": "WebSite",
                  "name": "Lets-Try", "url": SITE + "/", "inLanguage": "de-DE"})
-    write("index.html", page("", "Strom sparen mit Rechnern – Lets-Try mit Zookie",
-                             "Kostenlose Rechner rund ums Stromsparen: Was kostet dein Gerät pro Jahr, und wo lohnt sich Sparen? Ohne Anmeldung, ohne Cookies.",
-                             body, depth=0, nav="werkzeuge", extra_head=ld))
+    write("index.html", page("", "Lets-Try – erst nachrechnen, dann kaufen. Mit Zookie",
+                             "Kostenlose Rechner und Ratgeber, bevor du kaufst: Strom sparen, clever einkaufen und mehr. Mit Amazon-Suche. Ohne Anmeldung, ohne Cookies.",
+                             body, depth=0, nav="start", extra_head=ld))
+
+
+def strom_uebersicht():
+    werkzeuge = [w for w in WERKZEUGE if w["thema"] == "strom"]
+    body = f"""
+<section class="page-head wrap">
+  <div class="crumbs"><a href="../">Start</a> › Strom sparen</div>
+  <h1>Strom sparen im Haushalt</h1>
+  <p>Welches Gerät frisst wie viel, was kostet das im Jahr, und wo lohnt sich Sparen wirklich? Hier rechnest du es aus, statt zu raten.</p>
+</section>
+
+<section class="section wrap">
+  <h2>Rechner</h2>
+  <p class="sub">Kostenlos und ohne Anmeldung. Alles rechnet direkt in deinem Browser.</p>
+  {karten(werkzeuge, "../", "Jetzt rechnen")}
+</section>
+
+<section class="section wrap">
+  <h2>Ratgeber</h2>
+  <p class="sub">Kommen bald.</p>
+  <div class="tools">
+    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">🔎</span><h3>Die größten Stromfresser im Haushalt</h3><p>Und wie du sie mit einem Messgerät findest.</p></div>
+    <div class="tool soon"><span class="badge">Bald</span><span class="icon" aria-hidden="true">💡</span><h3>Wie viel Strom ist normal?</h3><p>Verbrauch nach Haushaltsgröße im Vergleich.</p></div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="zookie-box">
+    <img src="../assets/img/zookie-skeptisch.webp" alt="Zookie schaut skeptisch" width="465" height="560" loading="lazy">
+    <div>
+      <h2>Zookies Faustregel</h2>
+      <p>Alles, was heizt oder kühlt, kostet viel. Alles, was nur leuchtet oder rechnet, meist wenig. Fang beim Sparen also bei Heizlüfter, Trockner und Backofen an, nicht bei der LED-Lampe.</p>
+    </div>
+  </div>
+</section>
+"""
+    write("strom/index.html", page("strom/", "Strom sparen im Haushalt: Rechner und Ratgeber | Lets-Try",
+                                   "Strom sparen mit kostenlosen Rechnern: Stromkosten pro Gerät berechnen, Stromfresser finden und herausfinden, wo sich Sparen wirklich lohnt.",
+                                   body, depth=1, nav="strom"))
 
 
 def stromkosten():
@@ -250,7 +327,7 @@ def stromkosten():
                          for q, a in faq)
     body = f"""
 <section class="page-head wrap">
-  <div class="crumbs"><a href="../../">Start</a> › Strom</div>
+  <div class="crumbs"><a href="../../">Start</a> › <a href="../">Strom sparen</a> › Stromkosten-Rechner</div>
   <h1>Stromkosten-Rechner: Was kostet dein Gerät pro Jahr?</h1>
   <p>Gerät auswählen oder Watt eintragen, Nutzungsdauer angeben, fertig. Du siehst sofort die Kosten pro Tag, Monat und Jahr.</p>
 </section>
@@ -428,13 +505,14 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
     startseite()
+    strom_uebersicht()
     stromkosten()
     rechtliches()
     bilder()
     if PREVIEW:
         write(".htaccess", '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n')
     else:
-        urls = ["", "strom/stromkosten-rechner/"]
+        urls = ["", "strom/", "strom/stromkosten-rechner/"]
         today = date.today().isoformat()
         sm = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
