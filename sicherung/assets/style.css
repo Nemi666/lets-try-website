@@ -1,0 +1,73 @@
+:root {
+  --black: #111111;
+  --card: #202020;
+  --line: #2e2e2e;
+  --yellow: #ffcc00;
+  --white: #ffffff;
+  --grey: #aaaaaa;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.55;
+}
+a { color: var(--yellow); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+header.wrap { padding-top: 36px; }
+header a { display: inline-block; }
+header img { height: 44px; width: auto; display: block; }
+
+.hero { padding-top: 72px; padding-bottom: 56px; }
+.hero h1 {
+  font-size: clamp(38px, 7vw, 64px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+}
+.hero h1 span { color: var(--yellow); }
+.hero p { color: #d6d6d6; font-size: 20px; max-width: 34em; margin: 0 0 36px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 26px; border-radius: 999px;
+  font-weight: 800; font-size: 18px; text-decoration: none;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.btn:hover { transform: translateY(-1px); opacity: .92; }
+.btn-primary { background: var(--yellow); color: var(--black); }
+.btn-ghost { border: 2px solid var(--yellow); color: var(--yellow); }
+.small-link { margin: 22px 0 0; font-size: 16px; color: var(--grey); }
+.small-link a { color: var(--white); }
+
+.how { padding-top: 24px; padding-bottom: 72px; }
+.how h2 { font-size: 28px; font-weight: 900; margin: 0 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.card { background: var(--card); border-radius: 22px; padding: 26px; }
+.card .dot {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--yellow); color: var(--black);
+  display: grid; place-items: center; font-weight: 900; margin-bottom: 14px;
+}
+.card h3 { margin: 0 0 6px; font-size: 19px; }
+.card p { margin: 0; color: var(--grey); font-size: 16px; }
+
+footer.wrap { border-top: 1px solid var(--line); padding-top: 28px; padding-bottom: 40px; color: var(--grey); font-size: 15px; }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; }
+footer nav a { color: var(--white); text-decoration: none; }
+footer nav a:hover { color: var(--yellow); }
+
+.legal { padding-top: 56px; padding-bottom: 64px; }
+.legal h1 { font-size: 40px; font-weight: 900; margin: 0 0 28px; }
+.legal h2 { font-size: 21px; margin: 34px 0 8px; color: var(--yellow); }
+.legal p, .legal li { color: #dddddd; }
+.legal ul { padding-left: 22px; }
+.legal a { overflow-wrap: anywhere; }

@@ -1,0 +1,23 @@
+# Lets-Try Deals – .htaccess (ersetzt die alte WordPress-Datei komplett)
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Immer HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Alte WordPress-Adressen: "410 Gone" -> Suchmaschinen entfernen sie schneller
+RewriteRule ^(wp|wp-admin|wp-json|wp-content|wp-includes)(/.*)?$ - [G,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php)$ - [G,L]
+</IfModule>
+
+# Impressum & Datenschutz: nicht indexieren, nicht archivieren, keine Vorschau
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/(impressum|datenschutz)(/|$)#">
+    Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+  </If>
+</IfModule>
+
+# Keine Verzeichnisauflistung
+Options -Indexes
