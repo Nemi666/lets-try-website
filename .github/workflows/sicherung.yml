@@ -30,7 +30,7 @@ jobs:
           echo "Server gesetzt: ${FTP_SERVER:+ja}, Benutzer gesetzt: ${FTP_USERNAME:+ja}, Passwort gesetzt: ${FTP_PASSWORD:+ja}, Ordner: [$FTP_ROOT]"
           lftp -c "set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base 5; set cmd:fail-exit yes; set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; \
             open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\"; \
-            mirror --verbose --exclude-glob vorschau/ \"$FTP_ROOT\" ./sicherung"
+            mirror --verbose --exclude-glob vorschau/ --exclude-glob logs/ --exclude-glob "*.log" --exclude-glob "*log*.gz" \"$FTP_ROOT\" ./sicherung"
           ls -la sicherung
       - name: Sicherung speichern
         run: |
